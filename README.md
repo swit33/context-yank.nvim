@@ -20,9 +20,38 @@
 			mode = "x",
 			silent = true,
 		},
+		{
+			"<leader>ys",
+			function()
+				require("context-yank").send_with_context(false)
+			end,
+			desc = "Send with context to herdr",
+			mode = "n",
+			silent = true,
+		},
+		{
+			"<leader>ys",
+			":<C-u>lua require('context-yank').send_with_context(true)<CR>",
+			desc = "Send with context to herdr",
+			mode = "x",
+			silent = true,
+		},
 	},
 }
 ```
+
+# herdr send
+
+`send_with_context` sends the same `# From:` block straight into a herdr agent
+pane (`herdr pane send-text`, no Enter). The pane is picked once per nvim
+session via `vim.ui.select` and cached; later sends go to it directly.
+
+- `require("context-yank").send_with_context(false)` — current line
+- `require("context-yank").send_with_context(true)` — last visual selection
+- `require("context-yank").send_with_context(true, true)` — re-pick a pane
+- `require("context-yank").reset_target()` — forget the cached pane
+
+Only works when nvim runs inside herdr (`$HERDR_PANE_ID` set).
 
 # Output:
 
